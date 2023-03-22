@@ -87,10 +87,3 @@ class RoleAPI:
             model = ErrorResponse(**response.json())
 
         return response, model
-
-    def send_request_without_section_param(self, method: str, id: int = None, **kwargs):
-        path = f'{self.ROLE}{id}' if id else self.ROLE
-        response = self.client.send_request(method, path, **kwargs)
-        model = ErrorResponse(**response.json())
-
-        return response, model
