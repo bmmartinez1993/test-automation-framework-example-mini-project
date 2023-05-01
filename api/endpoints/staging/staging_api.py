@@ -65,7 +65,7 @@ class StagingAPI:
         Assign metro to order by order_id.
         """
         path = self.METRO_ASSIGN
-        response = self.client.post(path, json=data, **kwargs)
+        response = self.client.post(path, json=data, params=self.params, **kwargs)
         response_payload = response.content
 
         if response.status_code == 200:
@@ -80,7 +80,7 @@ class StagingAPI:
         Unassign/remove metro from order by order_id.
         """
         path = self.METRO_REMOVE
-        response = self.client.post(path, json=data, **kwargs)
+        response = self.client.post(path, json=data, params=self.params, **kwargs)
         response_payload = response.content
 
         if response.status_code == 200:
@@ -92,7 +92,7 @@ class StagingAPI:
 
     def submit_action(self, data: dict, **kwargs) -> tuple:
         path = self.SUBMIT_ACTION
-        response = self.client.post(path, json=data, **kwargs)
+        response = self.client.post(path, json=data, params=self.params, **kwargs)
         response_payload = response.content
 
         if response.status_code == 200:
